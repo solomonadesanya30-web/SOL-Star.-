@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>SOL-STAR — Presale</title>
+<meta name="description" content="SOL-STAR presale — connect Phantom to participate. Uses QuickNode RPC for smooth transactions.">
+<style>
+:root{
+  --bg:#020417; --panel:#071022; --muted:#9fb4c9; --text:#e9f6ff;
+  --sola1:#a78bfa; --sola2:#7bdcff; --sola3:#14f195;
+  --glass: rgba(255,255,255,0.03);
+  --card-radius:14px; --maxw:1200px;
+  --accent: linear-gradient(90deg,var(--sola2),var(--sola1));
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:linear-gradient(180deg,#010214 0%, #05061a 100%);color:var(--text);font-family:Inter,Arial,system-ui;-webkit-font-smoothing:antialiased}
+a{color:var(--sola2);text-decoration:none}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:28px;position:relative;z-index:4}
+header{display:flex;justify-content:space-between;align-items:center;gap:14px}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{width:56px;height:56px;border-radius:12px;background:conic-gradient(from 0deg,var(--sola2),var(--sola1),var(--sola3));box-shadow:0 10px 40px rgba(123,220,255,.06)}
+h1{margin:0;font-size:20px}
+.muted{color:var(--muted);font-size:13px}
+
+/* top-right connect */
+.connectBtn {
+  padding:10px 14px;border-radius:12px;border:0;cursor:pointer;font-weight:700;background:var(--accent);color:#021026;
+  box-shadow:0 8px 28px rgba(167,139,250,.06)
+}
+.helpBtn {
+  margin-left:12px;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--text);cursor:pointer;
+}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 460px;gap:20px;align-items:center;margin-top:18px}
+.hero-left{padding:22px;border-radius:var(--card-radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04)}
+.hero-title{font-size:34px;line-height:1;font-weight:800}
+.hero-sub{margin-top:8px;color:var(--muted)}
+.cta-row{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+.btn-primary{background:var(--accent);color:#021026;box-shadow:0 8px 28px rgba(167,139,250,.06)}
+.btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+.countdown{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.timebox{min-width:72px;background:var(--glass);padding:12px;border-radius:10px;text-align:center}
+.timebox .num{font-weight:800;font-size:18px}
+.progress-wrap{margin-top:18px}
+.progress-bar{height:18px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%; background:linear-gradient(90deg,var(--sola1),var(--sola2),var(--sola3)); box-shadow:0 6px 30px rgba(123,220,255,.12); transition:width .8s ease; color:#021026; font-weight:800; text-align:center; line-height:18px;}
+.progress-text{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:8px}
+.panel{padding:16px;border-radius:var(--card-radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04)}
+.hero-image{width:100%;height:auto;border-radius:12px;display:block;box-shadow:0 18px 60px rgba(7,12,28,0.7)}
+.details-card{margin-top:16px;padding:12px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(123,220,255,0.03);border-left:4px solid rgba(123,220,255,0.18)}
+input[type="number"], input[type="text"]{width:100%;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.05);background:transparent;color:var(--text);outline:none;margin-top:8px}
+.small{font-size:13px;color:var(--muted)}
+section{margin-top:28px}
+.panel-wide{padding:18px;border-radius:var(--card-radius);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+ul{padding-left:18px}
+footer{margin-top:36px;padding:18px 0;color:var(--muted);text-align:center}
+.chart-wrap{display:flex;justify-content:center;margin:18px 0}
+.faq .q{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);margin-bottom:8px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.faq .a{padding:12px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:12px;display:none;color:var(--muted)}
+#bgCanvas{position:fixed;left:0;top:0;width:100%;height:100%;z-index:0}
+
+/* presale card */
+.presale-card{margin-top:16px;padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.025), rgba(255,255,255,0.015));border:1px solid rgba(255,255,255,0.04);max-width:420px}
+.presale-title{font-weight:800;font-size:18px}
+.cta-row-vertical{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:none;align-items:center;justify-content:center;z-index:60}
+.modal{max-width:720px;width:92%;background:linear-gradient(180deg,#021023,#07142a);padding:20px;border-radius:12px;border:1px solid rgba(255,255,255,0.04);box-shadow:0 20px 60px rgba(0,0,0,0.6);color:var(--text)}
+.modal h3{margin-top:0}
+.closeModal{float:right;background:transparent;border:0;color:var(--muted);font-size:20px;cursor:pointer}
+
+/* small helpers */
+.topRowRight{display:flex;align-items:center;gap:8px}
+
+@media (max-width:980px){.hero{grid-template-columns:1fr}.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1>Sol-<span style="background:linear-gradient(90deg,var(--sola2),var(--sola1));-webkit-background-clip:text;color:transparent">STAR</span></h1>
+        <div class="muted">PinkSale Presale • Solana</div>
+      </div>
+    </div>
+
+    <!-- Connect Wallet + Help -->
+    <div class="topRowRight">
+      <button id="helpBtn" class="helpBtn" title="How to buy">How to buy</button>
+      <button id="connectWalletBtn" class="connectBtn">Connect Wallet</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="hero-title">🌟 SOL-STAR Presale</div>
+        <div class="hero-sub">Shining bright on Solana — secure early access to SOL★ tokens.</div>
+
+        <div class="cta-row">
+          <button id="joinBtn" class="btn btn-primary">🔥 Join Presale</button>
+          <a id="whitepaper" class="btn btn-ghost" href="#" target="_blank">📖 Whitepaper</a>
+        </div>
+
+        <div class="countdown" style="margin-top:14px">
+          <div class="timebox"><div class="num" id="dd">00</div><div class="small muted">Days</div></div>
+          <div class="timebox"><div class="num" id="hh">00</div><div class="small muted">Hours</div></div>
+          <div class="timebox"><div class="num" id="mm">00</div><div class="small muted">Mins</div></div>
+          <div class="timebox"><div class="num" id="ss">00</div><div class="small muted">Secs</div></div>
+        </div>
+
+        <div class="progress-wrap">
+          <div class="progress-bar" aria-hidden="true" style="margin-top:18px">
+            <div id="progressFill" class="progress-fill" style="width:0%">0.00 / 800 SOL</div>
+          </div>
+          <div class="progress-text">
+            <div id="raisedText">0.00 SOL Raised</div>
+            <div id="targetText">Target: 800 SOL</div>
+          </div>
+        </div>
+
+        <!-- Presale styled card -->
+        <div class="presale-card" id="presaleCard">
+          <div class="presale-title">Join the Presale</div>
+          <div class="small muted" style="margin-top:6px">Connect Phantom, enter amount (0.5–10 SOL), confirm and approve in Phantom.</div>
+          <div class="cta-row-vertical">
+            <label class="small muted" style="margin-top:8px">Amount (SOL)</label>
+            <input id="amountInput" type="number" min="0.5" max="10" step="0.0001" placeholder="0.5" />
+            <div style="display:flex;gap:8px">
+              <button id="maxBtn" class="btn btn-ghost" style="flex:1">MAX</button>
+              <button id="buyBtn" class="btn btn-primary" style="flex:2">Confirm Buy (Phantom)</button>
+            </div>
+            <div id="estTokens" class="small muted" style="margin-top:8px">You will receive approx: 0 SOL★ token</div>
+            <div id="status" class="small" style="margin-top:8px;color:var(--muted)"></div>
+            <div style="margin-top:8px" class="small muted">Min: 0.5 SOL • Max: 10 SOL</div>
+            <div style="margin-top:10px" class="small muted">Presale wallet (hidden) — always verify contract in your wallet before sending.</div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="hero-right panel">
+        <img id="heroImg" class="hero-image" src="hero.png" alt="Sol-Star hero">
+
+        <div class="details-card" id="detailsCard">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div>
+              <div class="small muted">Platform</div>
+              <div style="font-weight:800">PinkSale</div>
+            </div>
+            <div>
+              <div class="small muted">Target</div>
+              <div style="font-weight:800">800 SOL</div>
+            </div>
+          </div>
+
+          <hr style="border:none;border-top:1px solid rgba(255,255,255,0.04);margin:12px 0">
+
+          <div class="small muted"><strong>Presale:</strong> 1 month (Sep 7, 2025 → Oct 7, 2025) • <strong>Launch if reached:</strong> Oct 15, 2025</div>
+
+          <div style="margin-top:10px" class="small muted">
+            <strong>Accepted:</strong> SOL<br>
+            <strong>Buy Limits:</strong> Min 0.5 SOL → 30,000 SOL★ | Max 10 SOL → 600,000 SOL★<br>
+            <strong>Price:</strong> 2 SOL = 120,000 SOL★ (60,000 SOL★ / 1 SOL)
+          </div>
+
+          <div style="margin-top:12px" class="small muted">
+            <strong>Funds Distribution:</strong><br>
+            50% → Initial liquidity (Raydium / Orca)<br>
+            50% → Marketing, promotion, partnerships & ecosystem expansion
+          </div>
+
+          <div style="margin-top:12px; font-size:13px; color:var(--muted)">
+            <strong>Token CA (Mint):</strong><br>
+            <code id="mintCA" style="font-family:monospace;word-break:break-word">(add mint address here)</code>
+          </div>
+
+          <div style="margin-top:12px">
+            <div class="small muted">Presale Address (copyable)</div>
+            <div style="display:flex;gap:8px;margin-top:8px;align-items:center">
+              <code id="presaleAddr" style="padding:8px;border-radius:8px;background:rgba(0,0,0,0.45);font-family:monospace">3Xfnx8o11cHWUPNbFeSCJazS3xU5T4RUESsM4R7YBzhJ</code>
+              <button id="copyBtn" class="btn btn-ghost" style="padding:8px">Copy</button>
+            </div>
+            <a id="solscanBtn" class="btn btn-ghost" style="display:inline-block;margin-top:8px" target="_blank" href="https://solscan.io/account/3Xfnx8o11cHWUPNbFeSCJazS3xU5T4RUESsM4R7YBzhJ">View on Solscan</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mission / Vision / Values -->
+    <section>
+      <div class="panel-wide">
+        <h2 style="margin-top:0">🌟 SOL-STAR – Mission, Vision & Values</h2>
+        <h3>Mission</h3>
+        <p>Empower a global community to unite around a strategic and innovative token, creating real value, continuous engagement, and growth opportunities within the Solana ecosystem. SOL-STAR is not just a coin; it’s a tool for leadership and collective growth.</p>
+
+        <h3>Vision</h3>
+        <p>To be recognized as the benchmark token for high-quality memecoins on Solana, combining disruptive narrative, premium design, and professional execution, while setting new standards of transparency, engagement, and value in the global crypto market.</p>
+
+        <h3>Values</h3>
+        <ol>
+          <li><strong>Transparency</strong> – Supply, liquidity, and tokenomics always open and clear.</li>
+          <li><strong>Innovation</strong> – Creative and disruptive solutions in engagement and value.</li>
+          <li><strong>Community</strong> – Holders as active protagonists of the movement.</li>
+          <li><strong>Excellence</strong> – International standards in branding, marketing, and contracts.</li>
+          <li><strong>Sustainable Growth</strong> – Real value creation, avoiding short-term hype.</li>
+          <li><strong>Global Inclusion</strong> – Connecting cultures and languages within an international ecosystem.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomicsSection">
+      <div class="panel-wide">
+        <h2 style="margin-top:0">🌌 Tokenomics</h2>
+        <p><strong>Total Supply:</strong> 1,000,000,000 (1 billion SOL★)</p>
+        <div class="chart-wrap">
+          <svg id="tokenomicsChart" width="320" height="320" viewBox="0 0 320 320" aria-labelledby="tkTitle"><title id="tkTitle">Tokenomics Pie Chart</title><g transform="translate(160,160)"></g></svg>
+        </div>
+        <div id="tokenLegend" style="display:flex;flex-direction:column;gap:6px;max-width:720px;margin:12px auto 0">
+          <div class="small"><strong>Initial Liquidity:</strong> 10% (locked)</div>
+          <div class="small"><strong>Team & Management:</strong> 5% (vesting)</div>
+          <div class="small"><strong>Airdrops & Community:</strong> 15%</div>
+          <div class="small"><strong>Marketing & KOLs:</strong> 20%</div>
+          <div class="small"><strong>Partnerships & Ecosystem:</strong> 25%</div>
+          <div class="small"><strong>Strategic Reserve:</strong> 25%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fund Allocation -->
+    <section id="fundSection">
+      <div class="panel-wide">
+        <h2 style="margin-top:0">💰 Fund Allocation</h2>
+        <p><strong>Target Raise:</strong> 800 SOL</p>
+        <div class="chart-wrap"><svg id="fundChart" width="260" height="260" viewBox="0 0 260 260" aria-labelledby="fundTitle"><title id="fundTitle">Fund Allocation 50/50</title><g transform="translate(130,130)"></g></svg></div>
+        <div style="max-width:720px;margin:8px auto 0" class="small"><ul><li>50% → Initial liquidity (Raydium / Orca)</li><li>50% → Marketing, promotion, partnerships & ecosystem expansion</li></ul></div>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section>
+      <div class="panel-wide">
+        <h2 style="margin-top:0">Roadmap</h2>
+        <strong>Phase 1 – Launch & Presale</strong>
+        <ul><li>Token created and deployed on Solana</li><li>Official site + countdown</li><li>Airdrops & community build</li></ul>
+
+        <strong>Phase 2 – Liquidity & Initial Hype</strong>
+        <ul><li>DEX listings (Raydium / Orca)</li><li>Indexing (Jupiter, DexScreener)</li></ul>
+
+        <strong>Phase 3 – Global Exposure</strong>
+        <ul><li>Listings on trackers: CoinGecko, CMC</li><li>International marketing & NFT collaborations</li></ul>
+
+        <strong>Phase 4 – Expansion & Credibility</strong>
+        <ul><li>Mid-tier CEX listings, partnerships</li></ul>
+
+        <strong>Phase 5 – Global Consolidation</strong>
+        <ul><li>Top CEX listings, large-scale campaigns</li></ul>
+
+        <strong>Phase 6 – Mass Adoption</strong>
+        <ul><li>Applications to Binance/OKX/Coinbase, DAO governance</li></ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="panel-wide">
+        <h2 style="margin-top:0">FAQ</h2>
+        <div class="faq">
+          <div class="q" data-id="q1"><div>What is SOL-STAR?</div><div>+</div></div>
+          <div class="a" id="a-q1">SOL-STAR is a Solana-native community-focused token that rewards early supporters, powers NFT activations, and funds ecosystem growth.</div>
+
+          <div class="q" data-id="q2"><div>How can I buy during the presale?</div><div>+</div></div>
+          <div class="a" id="a-q2">Install Phantom, connect via the top-right button, enter amount (0.5–10 SOL) and confirm the transaction in Phantom.</div>
+
+          <div class="q" data-id="q3"><div>When does the presale run?</div><div>+</div></div>
+          <div class="a" id="a-q3">Starts Sep 7, 2025 — runs 1 month or until 800 SOL is raised. Launch Oct 15 if target met.</div>
+
+          <div class="q" data-id="q4"><div>Which wallets are supported?</div><div>+</div></div>
+          <div class="a" id="a-q4">Phantom extension & mobile are supported.</div>
+
+          <div class="q" data-id="q5"><div>What will the funds be used for?</div><div>+</div></div>
+          <div class="a" id="a-q5">50% to liquidity (Raydium/Orca), 50% to marketing/partnerships & ecosystem expansion.</div>
+
+          <div class="q" data-id="q6"><div>How are tokens distributed?</div><div>+</div></div>
+          <div class="a" id="a-q6">See Tokenomics section — liquidity locked, team vesting, airdrops, marketing, partnerships, reserve.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="muted small">⚠️ DYOR — Not financial advice. Test with tiny amounts first.</div>
+      <div style="margin-top:8px" class="muted small">Official: <a href="https://t.me/solstartokenn" target="_blank">Telegram</a> • <a href="https://x.com/WDemarch" target="_blank">X / Twitter</a></div>
+      <div style="margin-top:8px" class="muted">&copy; 2025 SOL-STAR</div>
+    </footer>
+  </main>
+</div>
+
+<!-- How-to-buy modal -->
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-hidden="true">
+  <div class="modal" role="document">
+    <button id="closeModal" class="closeModal" title="Close">✕</button>
+    <h3>How to buy SOL-STAR (quick)</h3>
+    <ol>
+      <li>Install <strong>Phantom Wallet</strong> (browser extension or mobile): <a href="https://phantom.app" target="_blank">phantom.app</a>.</li>
+      <li>Click <strong>Connect Wallet</strong> (top-right) and approve Phantom's connection.</li>
+      <li>Enter the amount of SOL (0.5–10 SOL) in the Buy box and click <strong>Confirm Buy (Phantom)</strong>.</li>
+      <li>Approve the transaction inside Phantom. After confirmation you’ll see a link to the TX (Solscan).</li>
+      <li>Test with a tiny amount first if you’re unsure.</li>
+    </ol>
+    <p class="small muted">If you prefer, you can use the PinkSale widget integration — contact the team to wire PinkSale's flow instead of direct-send.</p>
+  </div>
+</div>
+
+<!-- Solana web3 -->
+<script src="https://unpkg.com/@solana/web3.js@latest/lib/index.iife.js"></script>
+
+<script>
+/* ----------------- CONFIG ----------------- */
+const CONFIG = {
+  PRESALE_PUBLIC_KEY: "3Xfnx8o11cHWUPNbFeSCJazS3xU5T4RUESsM4R7YBzhJ",
+  TOKENS_PER_SOL: 60000,
+  MIN_BUY: 0.5,
+  MAX_BUY: 10,
+  RAISE_TARGET: 800,
+  PRESALE_START_ISO: "2025-09-07T00:00:00Z",
+  PRESALE_END_ISO: "2025-10-07T00:00:00Z",
+  TOKEN_LAUNCH: "2025-10-15",
+  NETWORK: "mainnet-beta",
+  // Your QuickNode mainnet HTTPS endpoint (you provided)
+  SOLANA_RPC: "https://summer-damp-frog.solana-mainnet.quiknode.pro/4b5a5442c367519a04d61dd149cde15427ede30e/"
+};
+
+/* ----------------- SETUP ----------------- */
+const connection = new solanaWeb3.Connection(CONFIG.SOLANA_RPC, "confirmed");
+const $ = id => document.getElementById(id);
+
+/* ----------------- STARFIELD (background) ----------------- */
+(function starfield(){
+  const c = $('bgCanvas'), ctx = c.getContext('2d');
+  let w = c.width = innerWidth, h = c.height = innerHeight;
+  const stars = [];
+  for(let i=0;i<160;i++) stars.push({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+0.3,vx:(Math.random()-0.5)*0.3,vy:(Math.random()-0.5)*0.3,ph:Math.random()*Math.PI*2});
+  window.addEventListener('resize', ()=>{ w=c.width=innerWidth; h=c.height=innerHeight; });
+  (function draw(){
+    ctx.clearRect(0,0,w,h);
+    const g = ctx.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(1,2,20,0.6)'); g.addColorStop(1,'rgba(0,0,6,0.95)');
+    ctx.fillStyle = g; ctx.fillRect(0,0,w,h);
+    const t = Date.now()/1000;
+    for(const s of stars){
+      const a = 0.45 + 0.55*Math.sin(t*2 + s.ph);
+      ctx.globalAlpha = a;
+      ctx.beginPath(); ctx.fillStyle = '#fff'; ctx.arc(s.x,s.y,s.r,0,Math.PI*2); ctx.fill();
+      ctx.globalAlpha = 1;
+      s.x += s.vx; s.y += s.vy;
+      if(s.x < -10) s.x = w+10; if(s.x > w+10) s.x = -10;
+      if(s.y < -10) s.y = h+10; if(s.y > h+10) s.y = -10;
+    }
+    requestAnimationFrame(draw);
+  })();
+})();
+
+/* ----------------- COUNTDOWN ----------------- */
+(function countdown(){
+  const start = new Date(CONFIG.PRESALE_START_ISO).getTime();
+  const end = new Date(CONFIG.PRESALE_END_ISO).getTime();
+  function tick(){
+    const now = Date.now();
+    let target;
+    if(now < start) target = start;
+    else if(now <= end) target = end;
+    else { if($('dd')){$('dd').textContent='00';$('hh').textContent='00';$('mm').textContent='00';$('ss').textContent='00';} return; }
+    let diff = Math.max(0, Math.floor((target - now)/1000));
+    const d = Math.floor(diff/86400); diff -= d*86400;
+    const h = Math.floor(diff/3600); diff -= h*3600;
+    const m = Math.floor(diff/60); diff -= m*60;
+    const s = diff;
+    if($('dd')) $('dd').textContent = String(d).padStart(2,'0');
+    if($('hh')) $('hh').textContent = String(h).padStart(2,'0');
+    if($('mm')) $('mm').textContent = String(m).padStart(2,'0');
+    if($('ss')) $('ss').textContent = String(s).padStart(2,'0');
+  }
+  tick(); setInterval(tick,1000);
+})();
+
+/* ----------------- PIE CHARTS (SVG) ----------------- */
+const tokenomicsData = [
+  {label:'Initial Liquidity', value:10, color:'#a78bfa'},
+  {label:'Team & Management', value:5, color:'#7bdcff'},
+  {label:'Airdrops & Community', value:15, color:'#14f195'},
+  {label:'Marketing & KOLs', value:20, color:'#ffb86b'},
+  {label:'Partnerships & Ecosystem', value:25, color:'#ff6bd9'},
+  {label:'Strategic Reserve', value:25, color:'#7a9bff'}
+];
+function buildPie(svgId,data,r=80,th=36){
+  const svg = document.getElementById(svgId), g = svg.querySelector('g');
+  while(g.firstChild) g.removeChild(g.firstChild);
+  const circ = 2*Math.PI*r; let offset = 0; const circles = [];
+  data.forEach((d,i)=>{
+    const len = Math.max(0.0001, circ * (d.value/100));
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('r', r); circle.setAttribute('cx',0); circle.setAttribute('cy',0);
+    circle.setAttribute('fill','none'); circle.setAttribute('stroke', d.color);
+    circle.setAttribute('stroke-width', th);
+    circle.setAttribute('stroke-dasharray', `0 ${circ}`);
+    circle.setAttribute('stroke-dashoffset', String(-offset));
+    circle.setAttribute('transform','rotate(-90)');
+    circle.style.transition = 'stroke-dasharray 900ms ease';
+    g.appendChild(circle);
+    circles.push({circle,len,offset});
+    offset += len;
+  });
+  return {circles,circ};
+}
+const tokenPie = buildPie('tokenomicsChart', tokenomicsData, 80, 36);
+const fundPie = buildPie('fundChart', [{label:'Liquidity',value:50,color:'#7bdcff'},{label:'Marketing',value:50,color:'#a78bfa'}], 80, 36);
+function animatePie(pie){ pie.circles.forEach((c,i)=> setTimeout(()=> c.circle.setAttribute('stroke-dasharray', `${c.len} ${pie.circ - c.len}`), i*220)); }
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      if(e.target.id==='tokenomicsSection') animatePie(tokenPie);
+      if(e.target.id==='fundSection') animatePie(fundPie);
+    }
+  });
+},{threshold:0.4});
+if($('tokenomicsSection')) observer.observe($('tokenomicsSection'));
+if($('fundSection')) observer.observe($('fundSection'));
+
+/* ----------------- WALLET + UI ----------------- */
+const connectBtn = document.getElementById('connectWalletBtn');
+const helpBtn = document.getElementById('helpBtn');
+const modal = document.getElementById('modalBackdrop');
+const closeModal = document.getElementById('closeModal');
+
+function shortAddr(s){ return s ? (s.slice(0,4) + '...' + s.slice(-4)) : ''; }
+
+let provider = null;
+function detectPhantom(){
+  if(window.solana && window.solana.isPhantom){
+    provider = window.solana;
+    connectBtn.textContent = provider.isConnected ? shortAddr(provider.publicKey.toString()) : 'Connect Wallet';
+    connectBtn.onclick = async ()=>{
+      try{
+        if(!provider.isConnected){
+          const res = await provider.connect();
+          connectBtn.textContent = shortAddr(res.publicKey.toString());
+        } else {
+          connectBtn.textContent = shortAddr(provider.publicKey.toString());
+        }
+      }catch(e){ console.warn('Connect cancelled', e); }
+    };
+  } else {
+    connectBtn.textContent = 'Install Phantom';
+    connectBtn.onclick = ()=> window.open('https://phantom.app','_blank');
+  }
+}
+detectPhantom();
+window.addEventListener('load', ()=>{
+  if(window.solana && window.solana.isPhantom && window.solana.isConnected){ provider = window.solana; connectBtn.textContent = shortAddr(provider.publicKey.toString()); }
+});
+
+/* Modal open/close */
+helpBtn.addEventListener('click', ()=> { modal.style.display='flex'; modal.setAttribute('aria-hidden','false'); });
+document.getElementById('closeModal').addEventListener('click', ()=> { modal.style.display='none'; modal.setAttribute('aria-hidden','true'); });
+modal.addEventListener('click',(e)=> { if(e.target===modal){ modal.style.display='none'; modal.setAttribute('aria-hidden','true'); } });
+
+/* Estimate tokens + MAX */
+const amountInput = $('amountInput');
+if(amountInput) amountInput.addEventListener('input', ()=> {
+  const a = parseFloat(amountInput.value || 0);
+  const est = (isNaN(a) || a <= 0) ? 0 : Math.floor(a * CONFIG.TOKENS_PER_SOL);
+  if($('estTokens')) $('estTokens').textContent = 'You will receive approx: ' + est.toLocaleString() + ' SOL★';
+});
+if($('maxBtn')) $('maxBtn').addEventListener('click', async ()=>{
+  if(!provider) provider = window.solana && window.solana.isPhantom ? window.solana : null;
+  if(provider && provider.publicKey){
+    try{
+      const lam = await connection.getBalance(provider.publicKey);
+      const sol = lam/solanaWeb3.LAMPORTS_PER_SOL;
+      const max = Math.min(sol, CONFIG.MAX_BUY);
+      amountInput.value = max.toFixed(4); amountInput.dispatchEvent(new Event('input'));
+    }catch(e){ amountInput.value = CONFIG.MAX_BUY; amountInput.dispatchEvent(new Event('input')); }
+  } else { amountInput.value = CONFIG.MAX_BUY; amountInput.dispatchEvent(new Event('input')); }
+});
+
+/* Copy presale address */
+$('copyBtn').addEventListener('click', ()=> {
+  navigator.clipboard.writeText(CONFIG.PRESALE_PUBLIC_KEY).then(()=> alert('Presale address copied'));
+});
+
+/* Join CTA scroll */
+$('joinBtn').addEventListener('click', ()=> window.scrollTo({top: document.querySelector('.presale-card').offsetTop - 16, behavior:'smooth'}));
+
+/* FAQ accordion */
+document.addEventListener('click',(e)=>{
+  const q = e.target.closest('.q');
+  if(!q) return;
+  const id = q.dataset.id;
+  const a = document.getElementById('a-' + id);
+  if(!a) return;
+  const open = a.style.display === 'block';
+  a.style.display = open ? 'none' : 'block';
+  q.querySelector('div:last-child').textContent = open ? '+' : '−';
+});
+
+/* ----------------- BUY FLOW ----------------- */
+$('buyBtn').addEventListener('click', handleBuy);
+
+async function handleBuy(){
+  const status = $('status');
+  try{
+    if(!window.solana || !window.solana.isPhantom) { if(status) status.textContent = 'Please install Phantom to proceed.'; return; }
+    provider = window.solana;
+    if(!provider.isConnected) {
+      try { await provider.connect(); } catch(e){ if(status) status.textContent = 'Wallet connection cancelled.'; return; }
+      connectBtn.textContent = shortAddr(provider.publicKey.toString());
+    }
+    const amount = parseFloat(amountInput.value || 0);
+    if(isNaN(amount) || amount < CONFIG.MIN_BUY || amount > CONFIG.MAX_BUY){ if(status) status.textContent = `Enter amount between ${CONFIG.MIN_BUY} and ${CONFIG.MAX_BUY} SOL.`; return; }
+
+    if(status) status.textContent = 'Preparing transaction...';
+    const from = provider.publicKey;
+    const toPub = new solanaWeb3.PublicKey(CONFIG.PRESALE_PUBLIC_KEY);
+    const lamports = Math.round(amount * solanaWeb3.LAMPORTS_PER_SOL);
+
+    const tx = new solanaWeb3.Transaction().add(
+      solanaWeb3.SystemProgram.transfer({fromPubkey: from, toPubkey: toPub, lamports})
+    );
+    tx.feePayer = from;
+
+    // fetch latest blockhash via QuickNode
+    const latest = await connection.getLatestBlockhash('finalized');
+    tx.recentBlockhash = latest.blockhash;
+
+    if(status) status.textContent = 'Requesting signature in Phantom...';
+    let signature;
+    if(provider.signAndSendTransaction){
+      // modern Phantom API
+      const signed = await provider.signAndSendTransaction(tx);
+      signature = signed.signature;
+    } else {
+      const signedTx = await provider.signTransaction(tx);
+      signature = await connection.sendRawTransaction(signedTx.serialize());
+    }
+
+    if(status) status.textContent = 'Awaiting confirmation...';
+    await connection.confirmTransaction(signature, 'confirmed');
+
+    if(status) status.innerHTML = `✅ Purchase complete — <a href="https://solscan.io/tx/${signature}" target="_blank" style="color:var(--sola2)">View TX</a>`;
+    // naive local increment so users immediately see change; real truth is on-chain (refresh will set correct)
+    window._RAISED = (window._RAISED || 0) + amount;
+    updateProgress(window._RAISED);
+    // update balances (try to re-read on-chain)
+    refreshRaised();
+  }catch(err){
+    console.error(err);
+    if(err && err.toString && err.toString().includes('403')) {
+      if($('status')) $('status').textContent = 'Transaction failed: RPC returned 403. Try again later or change RPC.';
+    } else {
+      if($('status')) $('status').textContent = 'Transaction failed: ' + (err?.message || err);
+    }
+  }
+}
+
+/* ----------------- PROGRESS (auto-update) ----------------- */
+const POLL_INTERVAL_MS = 15_000; // 15s
+
+async function fetchRaisedOnChain(){
+  try{
+    const pk = new solanaWeb3.PublicKey(CONFIG.PRESALE_PUBLIC_KEY);
+    const lam = await connection.getBalance(pk, 'confirmed');
+    return lam / solanaWeb3.LAMPORTS_PER_SOL;
+  }catch(e){ console.warn('On-chain fetch error', e); return null; }
+}
+
+async function refreshRaised(){
+  const onchain = await fetchRaisedOnChain();
+  if(onchain !== null && onchain !== undefined) updateProgress(onchain);
+}
+
+function updateProgress(newRaised){
+  const raised = Math.max(0, Math.min(CONFIG.RAISE_TARGET, Number(newRaised) || 0));
+  const pct = (raised / CONFIG.RAISE_TARGET) * 100;
+  if($('progressFill')) $('progressFill').style.width = pct.toFixed(2) + '%';
+  if($('progressFill')) $('progressFill').textContent = `${raised.toFixed(2)} / ${CONFIG.RAISE_TARGET} SOL`;
+  if($('raisedText')) $('raisedText').textContent = raised.toFixed(2) + ' SOL Raised';
+}
+
+refreshRaised();
+setInterval(refreshRaised, POLL_INTERVAL_MS);
+
+/* ----------------- INIT ----------------- */
+window.addEventListener('load', ()=> {
+  detectPhantom();
+  // If phantom is already connected in browser
+  if(window.solana && window.solana.isPhantom && window.solana.isConnected){
+    provider = window.solana;
+    connectBtn.textContent = shortAddr(provider.publicKey.toString());
+  }
+  // prepare pies (observer triggers animation later)
+  // console.log ready
+  console.log('SOL-STAR page loaded. Using RPC:', CONFIG.SOLANA_RPC);
+});
+</script>
+</body>
+</html>
